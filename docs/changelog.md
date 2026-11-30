@@ -5,7 +5,7 @@ title: Changelog
 
 All notable changes to this dataset will be documented in this file.
 
-## [4.0.0] - 2026-11-25
+## [4.0.0] - 2026-11-30
 
 ### Identifier/Link
 
