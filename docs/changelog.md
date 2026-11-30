@@ -38,6 +38,10 @@ https://doi.org/10.60775/fairhub.5
 - AI-READI custom concepts submitted to OHDSI Vocabulary working group is kept here: https://github.com/AI-READI/DataElementMaps/blob/main/redCapDataDictionaryWithExtension/OHDSI-vocabulary-request/concept_manual.csv
 - Custom concepts by vocabulary sub-groups: DataElementMaps/redCapDataDictionaryWithExtension/OHDSI-vocabulary-request/AI-READI-Vocabulary at main · AI-READI/DataElementMaps
 
+### Removed
+
+- Several blank and duplicate images from various imaging modalities were removed
+
 ## [3.0.0] - 2025-11-17
 
 ### Identifier/Link
