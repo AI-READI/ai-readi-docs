@@ -90,6 +90,13 @@ The result is consistent concept IDs and table placement across all data partner
 2. The record was routed to the CDM table matching that standard concept's domain_id (e.g., Condition → CONDITION_OCCURRENCE, Measurement → MEASUREMENT, Procedure → PROCEDURE_OCCURRENCE).
 3. Original source values and source concept IDs were retained, so every relocated record can be traced back to what the site submitted.
 
+<figure>
+  <img src="/img/domain_routing_sankey.png" />
+  <figcaption>
+    Figure 1. Domain Correction. Domain correction moved 460,018 records to the OMOP table that matches the domain of their standard concept. The largest correction involved records submitted to the observation table (421,824; 92% of moved records). Most of these were measurements such as laboratory results and vital signs, and they were moved to the measurement table. The rest were moved to the condition and procedure tables. Records submitted as conditions (28,989) were split mainly between measurement and observation, which reflects findings and assessments coded as diagnoses. Smaller numbers of procedure records (7,178) were moved mostly to observation, and device records (2,027) were moved to drug and procedure. After correction, the moved records were distributed across measurement (385,043), condition (31,490), procedure (22,361), observation (19,280) and drug (1,844).
+  </figcaption>
+</figure>
+
 
 ## 4. Considerations for Using AI-READI EHR Data
 
