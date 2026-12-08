@@ -1,31 +1,33 @@
 ---
 sidebar_position: 9
-title: Survey Data Issues
+title: Survey Notes and Guidelines
 ---
 
+## Survey Data Notes and Usage Guidance
 
-## Survey Waist-to-hip ratio values
+These notes describe known features of the AI-READI OMOP Survey dataset and what to keep in mind when linking it with the AI-READI OMOP EHR dataset.
 
-When linking both Survey Datasets in OMOP CDM format and EHR datasets in OMOP CDM format, you may find the following items about the data:
+### Linking survey and EHR data
 
-- There are waist-to-hip ratio values that seem out of range. They were left alone because we have no other way to independently verify what is correct as they were entered via the REDCap Survey without a paper trail documentation.
-- Any visit dates values that were found to be outside of the enrollment period were corrected if they were dates imported into REDCap for MoCA and lab testing. But if they were attributed to data entry error, we were not able to correct those date values.
+- **Coverage**: EHR records were available for a subset of survey participants. Both datasets use the same person_id, so records can be linked wherever a participant appears in both. Analyses that combine the two should allow for survey participants who have no EHR data.
+- **Visit dates**: Visit dates outside the enrollment period were corrected when they came from imports of MoCA or lab testing data. Dates entered by hand can't be checked against a source document, so they are kept as recorded. Users may want to limit visits to the enrollment window if dates are outside of the enrollment period.
 
-## Extreme refraction values (confirmed)
 
-Autorefraction sphere values of about −27 D were found in one eye of three participants (−26.75, −27.75 and −27.75 D). In each case the other eye was much less myopic (−2.00 to −5.75 D), a difference of 21–26 D between the eyes. These values were reviewed with the clinical site.
+### Values reviewed and kept as recorded
 
-The site confirmed one value (−27.75 D) against the paper printout from the device. That measurement was repeated four times because it was so high. The site expects the other two values to be correct as well, but has not yet checked them against the source.The values are kept as recorded. They are within the range of the device, and they reflect rare, real cases of high anisometropia rather than data entry errors.
+- **Waist-to-hip ratio**: A few values fall outside the expected range. Participants entered them directly in the REDCap survey and there is no source record to check them against, so they are kept as entered. Users may want to apply their own plausibility limits.
+- **High refraction values**: Three participants have autorefraction sphere values near −27 D in one eye (−26.75, −27.75 and −27.75 D). Their other eyes measure −2.00 to −5.75 D. The clinical site reviewed these values. It confirmed one (−27.75 D) against the device printout, where the measurement had been repeated four times, and it expects the other two to be accurate. All three are within the device's range and are thought to be rare, real cases of high anisometropia rather than data entry errors.
 
-## Survey Measurement units (`unit_concept_id = 0`)
+### Enrollment exceptions
 
-In some `omop_survey.measurement` rows, `unit_concept_id` is 0 even though the measurement has a unit. The unit can be filled from [unit_concept_lookup.csv](https://github.com/AI-READI/DataElementMaps/blob/main/redCapDataDictionaryWithExtension/value-set-mapping-common/scripts/unit_concept_lookup.csv), which the AI-READI concept map produces. The table gives one unit per REDCap measurement field: join the measurement’s field name (the `SRC_CODE` of the map’s Question row, e.g. `import_potassium`) to `lookup_key` where `key_type = 'field'`, and take `unit_concept_id` and `unit_source_value` from the lookup. When a field isn’t in the lookup, the raw unit text can be matched instead, after trimming spaces, on `key_type = 'string'`. Each key appears once, so the join never adds rows. Measurement fields with no unit by design (visual acuity, contrast sensitivity and monofilament) aren’t in the lookup and correctly keep `unit_concept_id = 0`. Ready-to-run scripts are in the [same folder](https://github.com/AI-READI/DataElementMaps/tree/main/redCapDataDictionaryWithExtension/value-set-mapping-common/scripts).
+A small number of participants were enrolled outside the protocol's age range. A supplement to the IRB protocol documents these exceptions.
+
+### Filling in measurement units
+
+In some omop_survey.measurement rows, unit_concept_id is 0 even though the measurement has a unit. The unit can be filled from [unit_concept_lookup.csv](https://github.com/AI-READI/DataElementMaps/blob/main/redCapDataDictionaryWithExtension/value-set-mapping-common/scripts/unit_concept_lookup.csv), which the AI-READI concept map produces. The table gives one unit per REDCap measurement field: join the measurement’s field name (the SRC_CODE of the map’s Question row, e.g. import_potassium) to lookup_key where key_type = 'field', and take unit_concept_id and unit_source_value from the lookup. When a field isn’t in the lookup, the raw unit text can be matched instead, after trimming spaces, on key_type = 'string'. Each key appears once, so the join never adds rows. Measurement fields with no unit by design (visual acuity, contrast sensitivity and monofilament) aren’t in the lookup and correctly keep unit_concept_id = 0. Ready-to-run scripts are in the same folder:
 
 - 01a_load_unit_concept_lookup_csv.sql loads the table;
 - 03_left_join_unit_lookup_template.sql adds the join;
 - 05_check_no_fanout.sql checks that the join added no rows;
 - 06_check_units_after_etl.sql checks the units after the ETL re-run.
 
-## Participant Coverage and Enrollment Exceptions
-
-A small number of participants were enrolled outside the protocol’s age range. These exceptions are documented in a supplement to the IRB protocol.
