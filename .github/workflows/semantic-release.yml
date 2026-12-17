@@ -19,7 +19,7 @@ jobs:
           node-version: 18
 
       - name: Install pnpm
-        run: npm install --global pnpm@12.21.0
+        run: npm install --global pnpm@12.29.0
 
       - name: Install Node.js dependencies
         run: pnpm install --frozen-lockfile

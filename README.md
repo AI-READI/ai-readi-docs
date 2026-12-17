@@ -41,10 +41,10 @@ content here
 
 ### :bangbang: Prerequisites
 
-This project uses pnpm 12.21.0 as package manager. All dependencies are pinned to exact versions.
+This project uses pnpm 12.29.0 as package manager. All dependencies are pinned to exact versions.
 
 ```bash
-npm install --global pnpm@12.21.0
+npm install --global pnpm@12.29.0
 ```
 
 Additionally, a version of Node.js that is >= 18 is required for compatibility with Docusarus.
