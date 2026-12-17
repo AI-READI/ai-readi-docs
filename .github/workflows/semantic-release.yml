@@ -18,17 +18,19 @@ jobs:
         with:
           node-version: 18
 
+      - name: Install pnpm
+        run: npm install --global pnpm@12.21.0
+
       - name: Install Node.js dependencies
-        run: yarn install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Format check
-        run: yarn format
+        run: pnpm format
 
       - name: Lint check
-        run: yarn lint
+        run: pnpm lint
 
       # todo: disabling release for now
       # - name: Release
       #   env:
       #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #   run: yarn semantic-release

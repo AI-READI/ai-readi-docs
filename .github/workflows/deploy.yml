@@ -20,6 +20,19 @@ jobs:
           submodules: true
           lfs: false
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install pnpm
+        run: npm install --global pnpm@12.21.0
+
+      - name: Install and build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
@@ -29,9 +42,10 @@ jobs:
           action: 'upload'
           ###### Repository/Build Configurations - These values can be configured to match your app requirements. ######
           # For more information regarding Static Web App workflow configurations, please visit: https://aka.ms/swaworkflowconfig
-          app_location: '/' # App source code path
+          app_location: 'build' # Prebuilt site output (built with pnpm above)
           api_location: '' # Api source code path - optional
-          output_location: 'build' # Built app content directory - optional
+          output_location: '' # Not used when skip_app_build is true
+          skip_app_build: true
           ###### End of Repository/Build Configurations ######
 
   close_pull_request_job:

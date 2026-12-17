@@ -1,4 +1,4 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-npx megasanjay-devmoji -e --lint
+pnpm exec megasanjay-devmoji -e --lint

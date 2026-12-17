@@ -41,14 +41,14 @@ content here
 
 ### :bangbang: Prerequisites
 
-This project uses Yarn as package manager
+This project uses pnpm 12.21.0 as package manager. All dependencies are pinned to exact versions.
 
 ```bash
-npm install --global yarn
+npm install --global pnpm@12.21.0
 ```
 
-Additionally, a version of Node.js that is >= 14 is required for compatibility with Docusarus.
-If your Node.js version is < 14 you can download the latest Node.js version from [the Node.js download page.](https://nodejs.org/en/download/)
+Additionally, a version of Node.js that is >= 18 is required for compatibility with Docusarus.
+If your Node.js version is < 18 you can download the latest Node.js version from [the Node.js download page.](https://nodejs.org/en/download/)
 
 ### :key: Environment Variables
 
@@ -73,13 +73,13 @@ cd ai-readi-docs
 Install dependencies
 
 ```bash
-yarn install
+pnpm install
 ```
 
 Start the server
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 ### :stopwatch: Versioning
@@ -94,7 +94,7 @@ Only do these steps after all changes to the documentation for the specific vers
 2. Update the `version` key in package.json for this repository.
 
 ```bash
-yarn run docusaurus docs:version 2
+pnpm docusaurus docs:version 2
 ```
 
 This will freeze the current version of the documentation. The files under the current `docs` directory will be considered to be `Upcoming 🚧` version.
@@ -104,8 +104,8 @@ This will freeze the current version of the documentation. The files under the c
 Use this step to build a local production version of the site. Use `serve` to preview the local build.
 
 ```bash
-yarn build
-yarn serve
+pnpm build
+pnpm serve
 ```
 
 ### :triangular_flag_on_post: Deployment
