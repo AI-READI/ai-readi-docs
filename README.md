@@ -47,8 +47,10 @@ This project uses pnpm 12.29.0 as package manager. All dependencies are pinned t
 npm install --global pnpm@12.29.0
 ```
 
-Additionally, a version of Node.js that is >= 18 is required for compatibility with Docusarus.
-If your Node.js version is < 18 you can download the latest Node.js version from [the Node.js download page.](https://nodejs.org/en/download/)
+Additionally, Node.js 24.13.0 is required for compatibility with Docusarus.
+If you have a different Node.js version, you can download Node.js 24.13.0 from [the Node.js download page.](https://nodejs.org/en/download/)
+
+Both versions are pinned in `mise.toml`. If you use [mise](https://mise.jdx.dev), run `mise install` to install them.
 
 ### :key: Environment Variables
 
